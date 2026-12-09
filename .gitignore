@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Configuracion de Firebase: cada quien descarga la suya desde la consola.
+# Sin este archivo el plugin google-services falla y el proyecto no compila.
+/app/google-services.json
