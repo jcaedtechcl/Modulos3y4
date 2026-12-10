@@ -15,6 +15,7 @@ kotlinxSerialization = "1.9.0"
 work = "2.10.1"
 googleServices = "4.4.2"
 coroutinesPlayServices = "1.10.2"
+coroutinesTest = "1.10.2"
 firebaseFirestore = "27.2.0"
 # No subir a 25.0.0: viene compilada con Kotlin 2.4 y el proyecto usa la 2.2.10
 # que trae AGP, por lo que falla con "incompatible version of Kotlin".
@@ -45,6 +46,7 @@ retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = 
 retrofit-converter-kotlinx-serialization = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version.ref = "retrofit" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutinesPlayServices" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
 google-firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore", version.ref = "firebaseFirestore" }
 google-firebase-auth = { group = "com.google.firebase", name = "firebase-auth", version.ref = "firebaseAuth" }
 

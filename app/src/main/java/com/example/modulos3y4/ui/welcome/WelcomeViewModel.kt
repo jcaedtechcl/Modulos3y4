@@ -8,10 +8,12 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.example.modulos3y4.data.AppDatabase
+import com.example.modulos3y4.data.ConnectivityNetworkMonitor
 import com.example.modulos3y4.data.IssPosition
 import com.example.modulos3y4.data.IssPositionRecord
 import com.example.modulos3y4.data.IssRepository
 import com.example.modulos3y4.data.NetworkMonitor
+import com.example.modulos3y4.data.WorkManagerIssRepository
 import com.example.modulos3y4.work.IssSyncWorker
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -145,12 +147,12 @@ class WelcomeViewModel(
                 val application = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]
                     ?: error("Falta el Application en el CreationExtras")
                 WelcomeViewModel(
-                    repository = IssRepository(
+                    repository = WorkManagerIssRepository(
                         workManager = WorkManager.getInstance(application),
                         issPositionDao = AppDatabase.getInstance(application).issPositionDao(),
                         issHistoryDao = AppDatabase.getInstance(application).issHistoryDao()
                     ),
-                    networkMonitor = NetworkMonitor(application)
+                    networkMonitor = ConnectivityNetworkMonitor(application)
                 )
             }
         }
